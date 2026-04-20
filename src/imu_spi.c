@@ -148,7 +148,7 @@ int imu_spi_init(void)
         return -ENODEV;
     }
 
-    printk("IMU SPI bus=%s sck=P1.13 miso=P1.11 mosi=P1.9 cs=P2.10\n", imu_spi.bus->name);
+    printk("IMU SPI bus=%s sck=P1.9 miso=P1.11 mosi=P1.10 cs=P1.14\n", imu_spi.bus->name);
 
     ret = imu_read_whoami(&whoami);
     if (ret) {
