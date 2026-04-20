@@ -21,17 +21,15 @@ int main(void)
 
         ret = imu_spi_read_sample(&sample);
          if (ret) {
-             printk("time_ms=%lld sample_read_failed=%d WHO_AM_I=0x%02x\n",
+             printk("time_ms=%lld sample_read_failed=%d\n",
                  k_uptime_get(),
-                 ret,
-                 imu_spi_read_whoami());
+                 ret);
              k_msleep(1000);
              continue;
          }
 
-         printk("time_ms=%lld WHO_AM_I=0x%02x ts=%u accel x=%d y=%d z=%d gyro x=%d y=%d z=%d\n",
+         printk("time_ms=%lld ts=%u accel x=%d y=%d z=%d gyro x=%d y=%d z=%d\n",
              k_uptime_get(),
-             imu_spi_read_whoami(),
              sample.timestamp,
              sample.accel.x,
              sample.accel.y,
