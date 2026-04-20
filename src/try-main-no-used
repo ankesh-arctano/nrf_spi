@@ -1,0 +1,312 @@
+#include <zephyr/kernel.h>
+#include <zephyr/sys/printk.h>
+#include <zephyr/drivers/gpio.h>
+
+/* Use GPIO ports directly */
+
+#define PORT1_NODE DT_NODELABEL(gpio1)
+#define PORT0_NODE DT_NODELABEL(gpio0)
+
+#define PIN_A 4   /* P1.04 */
+#define PIN_B 2   /* P0.02 */
+
+int main(void)
+{
+//     const struct device *port1 =
+//         DEVICE_DT_GET(PORT1_NODE);
+
+//     const struct device *port0 =
+//         DEVICE_DT_GET(PORT0_NODE);
+
+//     printk("GPIO OVERLAY TEST\n");
+
+//     if (!device_is_ready(port1))
+//         printk("gpio1 not ready\n");
+
+//     if (!device_is_ready(port0))
+//         printk("gpio0 not ready\n");
+
+//     gpio_pin_configure(port1,
+//                        PIN_A,
+//                        GPIO_OUTPUT);
+
+//     gpio_pin_configure(port0,
+//                        PIN_B,
+//                        GPIO_OUTPUT);
+
+    while (1)
+    {
+        // gpio_pin_toggle(port1, PIN_A);
+        // gpio_pin_toggle(port0, PIN_B);
+
+        printk("Toggle\n");
+
+        k_msleep(500);
+    }
+
+    return 0;
+}
+
+// #include <zephyr/kernel.h>
+// #include <zephyr/sys/printk.h>
+
+// #define GPIO_P0_BASE 0x4004C000
+
+// typedef struct
+// {
+//     volatile uint32_t OUT;
+//     volatile uint32_t OUTSET;
+//     volatile uint32_t OUTCLR;
+//     volatile uint32_t IN;
+
+//     volatile uint32_t DIR;
+//     volatile uint32_t DIRSET;
+//     volatile uint32_t DIRCLR;
+
+//     uint32_t RESERVED0[121];
+
+//     volatile uint32_t PIN_CNF[32];
+
+// } GPIO_Type;
+
+// #define GPIO_P0 ((GPIO_Type *)GPIO_P0_BASE)
+
+// static void test_pin(uint32_t pin)
+// {
+//     printk("Testing P0.%02u\n", pin);
+
+//     GPIO_P0->DIRSET = (1 << pin);
+
+//     GPIO_P0->PIN_CNF[pin] =
+//           (1 << 0)
+//         | (3 << 8);
+
+//     GPIO_P0->OUTSET = (1 << pin);
+
+//     k_msleep(2000);
+
+//     GPIO_P0->OUTCLR = (1 << pin);
+
+//     k_msleep(500);
+// }
+
+// int main(void)
+// {
+//     printk("P0 SCAN START\n");
+
+//     for (int i = 0; i <= 15; i++)
+//     {
+//         test_pin(i);
+//     }
+
+//     while (1)
+//     {
+//         k_msleep(1000);
+//     }
+
+//     return 0;
+// }
+
+// #include <zephyr/kernel.h>
+// #include <zephyr/sys/printk.h>
+// #include <zephyr/devicetree.h>
+
+// /* SPI20 node */
+
+// #define SPI_NODE DT_NODELABEL(spi20)
+
+// int main(void)
+// {
+//     printk("SPI PIN CHECK\n");
+
+// #if DT_NODE_HAS_STATUS(SPI_NODE, okay)
+
+//     printk("SPI20 enabled\n");
+
+//     printk("SCK  pin: %d\n",
+//         DT_PROP(SPI_NODE, sck_pin));
+
+//     printk("MOSI pin: %d\n",
+//         DT_PROP(SPI_NODE, mosi_pin));
+
+//     printk("MISO pin: %d\n",
+//         DT_PROP(SPI_NODE, miso_pin));
+
+// #else
+
+//     printk("SPI20 not enabled\n");
+
+// #endif
+
+//     while (1)
+//     {
+//         k_msleep(1000);
+//     }
+
+//     return 0;
+// }
+
+// #include <zephyr/kernel.h>
+// #include <zephyr/sys/printk.h>
+// #include <zephyr/drivers/gpio.h>
+// #include <zephyr/devicetree.h>
+
+// /* LED from board DTS */
+
+// #define LED0_NODE DT_ALIAS(led0)
+
+// static const struct gpio_dt_spec led =
+//     GPIO_DT_SPEC_GET(LED0_NODE, gpios);
+
+// int main(void)
+// {
+//     printk("LED TEST START\n");
+
+//     if (!device_is_ready(led.port))
+//     {
+//         printk("LED device not ready\n");
+//         return 0;
+//     }
+
+//     gpio_pin_configure_dt(&led,
+//                           GPIO_OUTPUT_ACTIVE);
+
+//     while (1)
+//     {
+//         gpio_pin_toggle_dt(&led);
+
+//         printk("Toggle LED\n");
+
+//         k_msleep(500);
+//     }
+
+//     return 0;
+// }
+// #include <zephyr/kernel.h>
+// #include <zephyr/sys/printk.h>
+
+// #define GPIO_P2_BASE 0x40050400
+
+// typedef struct
+// {
+//     volatile uint32_t OUT;        // 0x000
+//     volatile uint32_t OUTSET;     // 0x004
+//     volatile uint32_t OUTCLR;     // 0x008
+
+//     volatile uint32_t IN;         // 0x00C
+
+//     volatile uint32_t DIR;        // 0x010
+//     volatile uint32_t DIRSET;     // 0x014
+//     volatile uint32_t DIRCLR;     // 0x018
+
+//     uint32_t RESERVED0[121];
+
+//     volatile uint32_t PIN_CNF[32]; // 0x200
+
+// } GPIO_Type;
+
+// #define GPIO_P2 ((GPIO_Type *)GPIO_P2_BASE)
+
+// /* SPI Pins */
+
+// #define PIN_SCK   1
+// #define PIN_MOSI  2
+// #define PIN_CS    3
+// #define PIN_MISO  4
+
+// static void make_output(uint32_t pin)
+// {
+//     GPIO_P2->DIRSET = (1 << pin);
+
+//     GPIO_P2->PIN_CNF[pin] =
+//         (1 << 0) |        // output
+//         (3 << 8);         // high drive
+// }
+// int main(void)
+// {
+//     printk("GPIO TEST START\n");
+
+//     make_output(PIN_SCK);
+//     make_output(PIN_MOSI);
+//     make_output(PIN_CS);
+
+//     while (1)
+//     {
+//         printk("Toggle SCK (orange)\n");
+
+//         GPIO_P2->OUTSET = (1 << PIN_SCK);
+//         k_msleep(500);
+
+//         GPIO_P2->OUTCLR = (1 << PIN_SCK);
+//         k_msleep(500);
+
+
+//         printk("Toggle MOSI (yellow)\n");
+
+//         GPIO_P2->OUTSET = (1 << PIN_MOSI);
+//         k_msleep(500);
+
+//         GPIO_P2->OUTCLR = (1 << PIN_MOSI);
+//         k_msleep(500);
+
+
+//         printk("Toggle CS (red)\n");
+
+//         GPIO_P2->OUTSET = (1 << PIN_CS);
+//         k_msleep(500);
+
+//         GPIO_P2->OUTCLR = (1 << PIN_CS);
+//         k_msleep(500);
+//     }
+
+//     return 0;
+// }
+
+// #include <zephyr/kernel.h>
+// #include <zephyr/sys/printk.h>
+
+// int main(void)
+// {
+//     printk("\n\nBOOT OK\n");
+
+//     while (1)
+//     {
+//         printk("alive...\n");
+//         k_msleep(1000);
+//     }
+
+//     return 0;
+// }
+
+
+// #include "spi_ll.h"
+// #include "lsm6.h"
+// #include "timing_test.h"
+
+// #include <zephyr/kernel.h>
+// #include <zephyr/sys/printk.h>
+
+// int main(void)
+// {
+//     printk("SPI LSM6 TEST\n");
+
+//     dwt_init();
+
+//     spi_init();
+
+//     lsm6_init();
+
+//     lsm6_whoami_stability_test();
+
+//     while (1)
+//     {
+//         uint32_t cycles =
+//             spi_miso_response_test();
+
+//         printk("cycles=%u\n",
+//                cycles);
+
+//         k_msleep(1000);
+//     }
+// return 0;
+// }
